@@ -2,11 +2,8 @@
 
 import React, { Component, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
-import { Button } from '@altamedica/ui';
+import { Button } from '@autamedica/core/ui';
 import Link from 'next/link';
-
-import { logger } from '@autamedica/shared';
-import { ensureClientEnv } from '@autamedica/shared';
 interface Props {
   children: ReactNode;
   fallback?: ReactNode;
@@ -28,7 +25,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    logger.error('Error boundary caught an error:', error, errorInfo);
+    console.error('Error boundary caught an error:', error, errorInfo);
   }
 
   render() {
@@ -64,7 +61,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 </Button>
               </Link>
             </div>
-            {ensureClientEnv('NODE_ENV') === 'development' && this.state.error && (
+            {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="mt-6 text-left">
                 <summary className="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
                   Detalles del error (solo en desarrollo)
